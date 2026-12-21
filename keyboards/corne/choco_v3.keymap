@@ -25,46 +25,46 @@
 
         default_layer {
             // -----------------------------------------------------------------------------------------
-            // |  ESC  |  Q  |  W  |  E  |  R  |    T    |   |  Y  |  U   |  I  |  O  |  P  | BCKSP  |
-            // |  TAB  |  A  |  S  |  D  |  F  |    G    |   |  H  |  J   |  K  |  L  |  ;  |   '    |
-            // |L_SHIFT|  Z  |  X  |  C  |  V  |    B    |   |  N  |  M   |  ,  |  .  |  /  | R_SHFT |
-            //                     | GUI | L 1 | ALT/ENT |   | HYPER/SPC | L 2 | RCTRL |
+            // |  ESC  |  Q  |  W  |  E  |  R  |     T     |   |    Y    |  U  |   I   |  O  |  P  | BCKSP  |
+            // |  TAB  |  A  |  S  |  D  |  F  |     G     |   |    H    |  J  |   K   |  L  |  ;  |   '    |
+            // |L_SHIFT|  Z  |  X  |  C  |  V  |     B     |   |    N    |  M  |   ,   |  .  |  /  | R_SHFT |
+            //                     | GUI | L 1 | HYPER/SPC |   | ALT/ENT | L 2 | RCTRL |
 
             bindings = <
 &kp ESCAPE  &kp Q  &kp W  &kp E     &kp R  &kp T        &kp Y                       &kp U  &kp I              &kp O    &kp P     &kp BACKSPACE
 &kp TAB     &kp A  &kp S  &kp D     &kp F  &kp G        &kp H                       &kp J  &kp K              &kp L    &kp SEMI  &kp SINGLE_QUOTE
 &kp LSHFT   &kp Z  &kp X  &kp C     &kp V  &kp B        &kp N                       &kp M  &kp COMMA          &kp DOT  &kp FSLH  &kp RSHFT
-                          &kp LGUI  &mo 1  &kp ENTER    &tp LC(LS(LA(LGUI))) SPACE  &mo 2  &kp RIGHT_CONTROL
+                          &kp LGUI  &mo 1  &tp LC(LS(LA(LGUI))) SPACE    &kp SPACE  &mo 2  &kp RIGHT_CONTROL
             >;
         };
 
         layer_below {
             // -----------------------------------------------------------------------------------------
-            // | LSHFT|  1  |  2  |  3  |  4  |    5    |   |  6  |  7  |   8    |  9  |  0  | DEL |
-            // | LCTRL| BT1 | BT2 | BT3 | BT4 |    BT5  |   | LFT | DWN |   UP   | RGT |     |  "  |
-            // | LALT |     |     |     |     |  BTCLR  |   |  -  |  =  | INSERT |PRTSC|  \  | RALT|
-            //                    | GUI |     | ALT/ENT |   | HYPER/SPACE | CAPS |RCTRL|
+            // | LSHFT|  1  |  2  |  3  |  4  |   5   |   |    6   |  7  |   8    |  9  |  0  | DEL |
+            // | LCTRL| BT1 | BT2 | BT3 | BT4 |  BT5  |   |   LFT  | DWN |   UP   | RGT |     |  "  |
+            // | LALT |     |     |     |     | BTCLR |   |        |     | INSERT |PRTSC|  \  | RALT|
+            //                    | GUI |     |       |   |        | CAPS| RCTRL |
 
             bindings = <
-&kp LSHFT     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5    &kp NUMBER_6                &kp NUMBER_7  &kp N8      &kp N9           &kp N0  &kp DELETE
-&kp LCTRL     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp LEFT                    &kp DOWN  &kp UP_ARROW    &kp RIGHT        &trans     &kp DOUBLE_QUOTE 
-&kp LEFT_ALT  &bt BT_CLR        &trans        &trans        &trans        &trans      &kp MINUS                   &kp EQUAL    &kp INSERT  &kp PRINTSCREEN  &kp BACKSLASH  &kp RIGHT_ALT
-                                          &kp LGUI      &trans        &tp LALT RET    &tp LC(LS(LA(LGUI))) SPACE  &kp CAPSLOCK  &kp RCTRL
+&kp LSHFT     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5      &kp NUMBER_6            &kp NUMBER_7  &kp N8      &kp N9           &kp N0  &kp DELETE
+&kp LCTRL     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp LEFT                &kp DOWN  &kp UP_ARROW    &kp RIGHT        &trans     &kp DOUBLE_QUOTE 
+&kp LEFT_ALT  &bt BT_CLR        &trans        &trans        &trans      &trans          &trans  &trans          &kp INSERT  &kp PRINTSCREEN  &kp BACKSLASH  &kp RIGHT_ALT
+                                          &kp LGUI      &tp LALT RET    &trans          &trans  &kp CAPSLOCK    &kp RCTRL
             >;
         };
 
         layer_above {
             // -----------------------------------------------------------------------------------------
             // |   `   |  F1  |  F2  |    F3    |  F4   |    F5    |   |  F6  |  F7  |   F8  |    F9   | F10 | F11 |
-            // |   ~   | Prev | Next |Play/Pause| Vol + | C_BRI_UP |   |   _  |  +   |   [   | PAGE_UP | F12 |     |
+            // |   ~   | Prev | Next |Play/Pause| Vol + | C_BRI_UP |   |   -  |  =   |   [   | PAGE_UP | F12 |     |
             // | LSHFT | LALT | RALT |   RSHFT  | Vol - |C_BRI_DOWN|   | HOME | END  |   ]   |PAGE_DOWN| "|" |     |
             //                                  |       |          |   |      |      |       |  Reset  |
 
             bindings = <
 &kp GRAVE    &kp F1        &kp F2        &kp F3                 &kp F4            &kp F5              &kp F6     &kp F7     &kp F8            &kp F9             &kp F10        &kp F11
-&kp TILDE    &kp C_PREV    &kp C_NEXT    &kp C_PP               &kp C_VOLUME_UP  &kp C_BRI_UP        &kp UNDERSCORE  &kp PLUS  &kp LEFT_BRACKET  &kp PAGE_UP  &kp F12       &trans 
+&kp TILDE    &kp C_PREV    &kp C_NEXT    &kp C_PP               &kp C_VOLUME_UP  &kp C_BRI_UP        &kp MINUS                   &kp EQUAL  &kp LEFT_BRACKET  &kp PAGE_UP  &kp F12       &trans 
 &kp LEFT_SHIFT  &kp LEFT_ALT  &kp RIGHT_ALT  &kp RIGHT_SHIFT    &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC    &kp HOME   &kp END    &kp RIGHT_BRACKET       &kp PAGE_DOWN       &kp PIPE       &trans
-                                             &trans             &trans           &trans                  &trans     &trans     &sys_reset
+                                             &trans             &trans           &kp ENTER                  &trans     &trans     &sys_reset
             >;
         };
     };
