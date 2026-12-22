@@ -35,7 +35,7 @@ services:
                 RUN ["uv", "tool", "install", "zmk"]
                 #RUN zmk init https://github.com/zmkfirmware/zmk.git /zmk-config
                 #RUN ["zmk", "--install-completion"]
-    zmk:
+    zmk-corne:
         build:
             dockerfile_inline: |
                 FROM docker.io/zmkfirmware/zmk-dev-arm:4.1-branch
@@ -44,8 +44,10 @@ services:
                 RUN apt install -y autoconf git fish curl ripgrep tree neovim
                 COPY .bashrc /root
                 COPY choco_v3.keymap /zmk-config/config/corne.keymap
+                COPY choco_v3.conf /zmk-config/config/corne.conf
                 RUN mkdir /zmk-config/zmk-config
                 RUN ["west", "init", "-l", "/zmk/app"]
                 WORKDIR /zmk/app
-                RUN ["west", "update", "--fetch-opt=--filter=tree:0"]
+                RUN ["west", "config", "manifest.project-filter", "--", "-.*,+zephyr,+cmsis,+hal_nordic,+mbedtls,+lvgl,+tinycrypt"]
+                RUN ["west", "update", "--narrow", "--fetch-opt=--depth=1"]
                 CMD ["west", "build", "-s", "/zmk/app", "-d", "/build/left", "-b", "nice_nano_v2",  "--", "-DZMK_CONFIG=/zmk-config/config", "-DSHIELD=corne_left", "-DZMK_EXTRA_MODULES='/zmk/modules'"]
