@@ -50,4 +50,10 @@ services:
                 WORKDIR /zmk/app
                 RUN ["west", "config", "manifest.project-filter", "--", "-.*,+zephyr,+cmsis,+hal_nordic,+mbedtls,+lvgl,+tinycrypt"]
                 RUN ["west", "update", "--narrow", "--fetch-opt=--depth=1"]
-                CMD ["west", "build", "-s", "/zmk/app", "-d", "/build/left", "-b", "nice_nano_v2",  "--", "-DZMK_CONFIG=/zmk-config/config", "-DSHIELD=corne_left", "-DZMK_EXTRA_MODULES='/zmk/modules'"]
+                # below decided to remove modules argument
+                #CMD ["west", "build", "-s", "/zmk/app", "-d", "/build/left", "-b", "nice_nano_v2",  "--", "-DZMK_CONFIG=/zmk-config/config", "-DSHIELD=corne_left", "-DZMK_EXTRA_MODULES='/zmk/modules'"] 
+                CMD ["west", "build", "-s", "/zmk/app", "-d", "/build/left", "-b", "nice_nano_v2",  "--", "-DZMK_CONFIG=/zmk-config/config", "-DSHIELD=corne_left"]
+        volumes:
+          - type: bind
+            source: ./build
+            target: /build
