@@ -1,0 +1,18 @@
+name: Build ZMK firmware
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  show_kb_layout:
+    name: Show keyboard layout
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v4      
+      - name: Show files in ${{ github.workspace }}
+        run: |                         
+          ls "$GITHUB_WORKSPACE"       
+      - name: Show the new keyboard    
+        run: |
+          grep // "$GITHUB_WORKSPACE"/config/corne.keymap
+
+  build_firmware:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
