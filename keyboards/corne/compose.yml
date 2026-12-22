@@ -42,8 +42,6 @@ services:
                 RUN apt update
                 ADD https://github.com/zmkfirmware/zmk.git#v0.3 /zmk
                 RUN apt install -y autoconf git fish curl ripgrep tree neovim
-                COPY .bashrc /root
-                COPY choco_v3.keymap /zmk-config/config/corne.keymap
                 COPY choco_v3.conf /zmk-config/config/corne.conf
                 RUN mkdir /zmk-config/zmk-config
                 RUN ["west", "init", "-l", "/zmk/app"]
@@ -57,3 +55,9 @@ services:
           - type: bind
             source: ./build
             target: /build
+          - type: bind
+            source: ./choco_v3.keymap
+            target: /zmk-config/config/corne.keymap
+          - type: bind
+            source: ./choco_v3.conf
+            target: /zmk-config/config/corne.conf
