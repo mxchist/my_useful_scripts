@@ -14,7 +14,7 @@
         tp: tap_preferred {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <280>;
+            tapping-term-ms = <100>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -40,16 +40,16 @@
 
         layer_below {
                 // -----------------------------------------------------------------------------------------
-                // | LSHFT|  1  |  2  |  3  |  4  |    5    |         |  6  |  7  |   8   |   9  |    0  |  DEL |
-                // | LCTRL| BT1 | BT2 | BT3 | BT4 |   BT5   |         | LFT | DWN |   UP  |  RGT | INSERT|   "  |
-                // | LALT |     |     |     |     |  BTCLR  |         |     |     |CONTEXT| PRTSC|    \  | RALT |
-                //                                                            MENU
-                //                    | GUI |     | LALT RET|         |     | CAPS| RCTRL|
+                // | LSHFT| F1 /1| F2 /2|  3  |  4  |    5    |       |  6  |    7   |  8   |   9  |    0  |  DEL |
+                // | LCTRL| BT1  |  BT2 | BT3 | BT4 |   BT5   |       | LFT |   DWN  |  UP  |  RGT | INSERT|   "  |
+                // | LALT |      |      |     |     |  BTCLR  |       |     | CONTEXT|      | PRTSC|    \  | RALT |
+                //                                                             MENU
+                //                      | GUI |     | LALT RET|       |     |  CAPS  | RCTRL|
 
             bindings = <
-&kp LSHFT       &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5        &kp NUMBER_6    &kp NUMBER_7    &kp NUMBER_8            &kp N9              &kp N0  &kp DELETE
-&kp LCTRL       &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4        &kp LEFT        &kp DOWN        &kp UP_ARROW            &kp RIGHT           &kp INSERT     &kp DOUBLE_QUOTES 
-&kp LEFT_ALT    &trans        &trans        &trans      &trans          &bt BT_CLR          &trans          &trans          &kp K_CONTEXT_MENU      &kp PRINTSCREEN     &kp BACKSLASH       &kp RIGHT_ALT
+&kp LSHFT       &tp F1 N1       &tp F2 N2       &tp F3 N3       &tp F4 N4       &tp F5 N5        &tp F6 N6      &tp F7 N7       &tp F8 N8       &tp F9 N9               &tp F10 N0  &tp F11 DELETE
+&kp LCTRL       &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4        &kp LEFT        &kp DOWN        &kp UP_ARROW            &kp RIGHT           &kp INSERT     &none
+&kp LEFT_ALT    &trans        &trans        &trans      &trans          &bt BT_CLR          &trans          &kp K_CONTEXT_MENU          &trans      &kp PRINTSCREEN     &kp BACKSLASH       &kp RIGHT_ALT
                                           &kp LGUI      &trans          &tp LALT RET        &trans          &kp CAPSLOCK    &kp RCTRL
             >;
         };
